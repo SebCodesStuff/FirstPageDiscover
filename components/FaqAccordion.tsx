@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { faqs } from "@/lib/content";
+import { Reveal } from "./Reveal";
 
 export function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -13,7 +14,12 @@ export function FaqAccordion() {
         const panelId = `faq-panel-${index}`;
         const buttonId = `faq-button-${index}`;
         return (
-          <article key={item.question} className={open ? "faq-item is-open" : "faq-item"}>
+          <Reveal
+            as="article"
+            key={item.question}
+            delay={index * 40}
+            className={open ? "faq-item is-open" : "faq-item"}
+          >
             <h3>
               <button
                 id={buttonId}
@@ -29,7 +35,7 @@ export function FaqAccordion() {
             <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!open}>
               <p>{item.answer}</p>
             </div>
-          </article>
+          </Reveal>
         );
       })}
     </div>

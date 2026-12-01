@@ -15,12 +15,36 @@ const logoSrc =
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const planHref = pathname === "/" ? "#plan" : "/#plan";
 
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link href="/" className="logo" onClick={() => setOpen(false)}>
-          <img src={logoSrc} alt="First Page Legal" width={216} height={70} />
+        <div className="header-brand">
+          <Link href="/" className="logo" onClick={() => setOpen(false)}>
+            <img src={logoSrc} alt="First Page Legal" width={216} height={70} />
+          </Link>
+          <nav className={open ? "is-open" : undefined}>
+            {links.map((link) => {
+              const current = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={current ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <Link className="nav-cta nav-cta-in-menu" href={planHref} onClick={() => setOpen(false)}>
+              Get Your Free Marketing Plan
+            </Link>
+          </nav>
+        </div>
+        <Link className="nav-cta" href={planHref}>
+          Get Your Free Marketing Plan
         </Link>
         <button
           type="button"
@@ -33,21 +57,6 @@ export function SiteHeader() {
           <span />
           <span />
         </button>
-        <nav className={open ? "is-open" : undefined}>
-          {links.map((link) => {
-            const current = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={current ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
       </div>
     </header>
   );

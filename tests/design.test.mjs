@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+function read(path) {
+  return readFileSync(new URL(path, import.meta.url), "utf8");
+}
+
+const css = read("../app/globals.css");
+const layout = read("../app/layout.tsx");
+const page = read("../app/page.tsx");
+const header = read("../components/SiteHeader.tsx");
+const reveal = read("../components/Reveal.tsx");
+
+test("palette is black and white", () => {
+  assert.match(css, /--ink:\s*#141414/);
+  assert.match(css, /--paper:\s*#fff/);
+  assert.doesNotMatch(css, /#03a9f4|#348dd1|#45a8d6/i);
+});
+
+test("type follows a tight grotesque like the reference nav", () => {
+  assert.match(layout, /general-sans/i);
+  assert.doesNotMatch(layout, /Open\+Sans/);
+  assert.match(css, /General Sans/);
+  assert.match(css, /letter-spacing:\s*-0\.03em/);
+});
+
+test("sections use open space and a compact nav", () => {
+  assert.match(css, /--header:\s*64px/);
+  assert.match(header, /header-brand/);
+  assert.match(css, /padding:\s*140px 0/);
+});
+
+test("scroll reveals rise in like the reference motion", () => {
+  assert.match(css, /\.reveal\b/);
+  assert.match(css, /\.reveal-in/);
+  assert.match(css, /translateY\(18px\)/);
+  assert.match(css, /cubic-bezier\(0\.16,\s*1,\s*0\.3,\s*1\)/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(reveal, /IntersectionObserver/);
+  assert.match(reveal, /prefers-reduced-motion/);
+});
+
+test("home keeps the same copy and drops the blue photo hero", () => {
+  for (const token of [
+    "hero.title",
+    "hero.image",
+    "proof.map",
+    "partner.title",
+    "partner.body",
+    "apart.title",
+    "apart.paragraphs",
+    "practicesIntro",
+    "practices.map",
+    "challenges.map",
+    "servicesIntro",
+    "services.map",
+    "successes.map",
+    "strategy.title",
+    "strategy.intro",
+    "strategy.leadIn",
+    "strategy.steps",
+    "FaqAccordion",
+    "LeadForm",
+    "Get Your Free Marketing Plan",
+    "Legal Practices We Serve",
+    "Common Legal SEO Challenges",
+    "Services We Provide",
+    "Past Success with Legal Firms",
+    "Frequently Asked Questions",
+  ]) {
+    assert.ok(page.includes(token), `missing ${token}`);
+  }
+
+  assert.match(page, /Reveal/);
+  assert.doesNotMatch(page, /backgroundImage/);
+});

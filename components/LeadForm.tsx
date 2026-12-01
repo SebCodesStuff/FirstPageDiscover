@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { Icon } from "./Icon";
+import { Reveal } from "./Reveal";
 
 export function LeadForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -12,8 +13,8 @@ export function LeadForm() {
   }
 
   return (
-    <section className="plan" id="plan">
-      <div className="plan-card">
+    <section className="band plan" id="plan">
+      <Reveal className="plan-card">
         <div className="plan-aside">
           <h2>Get Your Free Marketing Plan</h2>
           <span className="plan-icon">
@@ -57,7 +58,7 @@ export function LeadForm() {
             </form>
           )}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

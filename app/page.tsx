@@ -1,6 +1,7 @@
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Icon } from "@/components/Icon";
 import { LeadForm } from "@/components/LeadForm";
+import { Reveal } from "@/components/Reveal";
 import {
   apart,
   challenges,
@@ -18,60 +19,68 @@ import {
 export default function HomePage() {
   return (
     <main>
-      <section
-        className="hero"
-        style={{ backgroundImage: `url("${hero.image}")` }}
-      >
+      <section className="hero">
         <div className="hero-inner">
-          <h1>{hero.title}</h1>
-          <a className="button button-pill" href="#plan">
+          <h1 className="hero-rise">{hero.title}</h1>
+          <a className="button hero-rise hero-rise-2" href="#plan">
             Get Your Free Marketing Plan
           </a>
         </div>
+        <figure className="hero-figure hero-rise hero-rise-3">
+          <img src={hero.image} alt="" />
+        </figure>
       </section>
 
-      <section className="band band-muted proof-band">
-        <div className="proof-card">
-          {proof.map((item) => (
-            <article key={item.title}>
+      <section className="band">
+        <div className="wrap proof-grid">
+          {proof.map((item, index) => (
+            <Reveal as="article" key={item.title} delay={(index % 3) * 80}>
               <span className="proof-icon">
                 <Icon name={item.icon} />
               </span>
               <h2>{item.title}</h2>
               <p>{item.body}</p>
-            </article>
+            </Reveal>
           ))}
         </div>
+      </section>
+
+      <section className="band statement">
+        <Reveal className="narrow center">
+          <h2 className="display">{partner.title}</h2>
+          <p>{partner.body}</p>
+        </Reveal>
       </section>
 
       <section className="band">
-        <div className="narrow center">
-          <h2 className="display">{partner.title}</h2>
-          <p>{partner.body}</p>
-        </div>
-      </section>
-
-      <section className="band band-muted">
-        <div className="narrow">
-          <h2 className="section-title">{apart.title}</h2>
-          {apart.paragraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-          ))}
+        <div className="split">
+          <Reveal>
+            <h2 className="section-title">{apart.title}</h2>
+          </Reveal>
+          <div>
+            {apart.paragraphs.map((paragraph, index) => (
+              <Reveal key={paragraph.slice(0, 32)} delay={index * 80}>
+                <p>{paragraph}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
       <LeadForm />
 
-      <section className="band band-muted">
+      <section className="band">
         <div className="wrap">
-          <h2 className="section-title">Legal Practices We Serve</h2>
-          <p className="section-intro">{practicesIntro}</p>
+          <Reveal>
+            <h2 className="section-title">Legal Practices We Serve</h2>
+            <p className="section-intro">{practicesIntro}</p>
+          </Reveal>
           <div className="card-grid">
-            {practices.map((item) => (
-              <article key={item.title}>
+            {practices.map((item, index) => (
+              <Reveal as="article" key={item.title} delay={(index % 3) * 70}>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -79,28 +88,15 @@ export default function HomePage() {
 
       <section className="band">
         <div className="wrap">
-          <h2 className="section-title">Common Legal SEO Challenges</h2>
+          <Reveal>
+            <h2 className="section-title">Common Legal SEO Challenges</h2>
+          </Reveal>
           <div className="card-grid">
-            {challenges.map((item) => (
-              <article key={item.title}>
+            {challenges.map((item, index) => (
+              <Reveal as="article" key={item.title} delay={(index % 3) * 70}>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="band band-muted">
-        <div className="wrap">
-          <h2 className="section-title">Services We Provide</h2>
-          <p className="section-intro">{servicesIntro}</p>
-          <div className="card-grid">
-            {services.map((item) => (
-              <article key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -108,16 +104,35 @@ export default function HomePage() {
 
       <section className="band">
         <div className="wrap">
-          <h2 className="section-title">Past Success with Legal Firms</h2>
-          <div className="card-grid successes">
-            {successes.map((item) => (
-              <article key={item.title}>
+          <Reveal>
+            <h2 className="section-title">Services We Provide</h2>
+            <p className="section-intro">{servicesIntro}</p>
+          </Reveal>
+          <div className="card-grid">
+            {services.map((item, index) => (
+              <Reveal as="article" key={item.title} delay={(index % 3) * 70}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap">
+          <Reveal>
+            <h2 className="section-title">Past Success with Legal Firms</h2>
+          </Reveal>
+          <div className="card-grid">
+            {successes.map((item, index) => (
+              <Reveal as="article" key={item.title} delay={index * 80}>
                 <span className="success-icon">
                   <Icon name="chart" />
                 </span>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -125,31 +140,37 @@ export default function HomePage() {
 
       <section className="band strategy">
         <div className="wrap">
-          <h2 className="display">{strategy.title}</h2>
-          <p className="section-intro">{strategy.intro}</p>
-          <p className="strategy-lead">{strategy.leadIn}</p>
+          <Reveal>
+            <h2 className="section-title">{strategy.title}</h2>
+            <p className="section-intro">{strategy.intro}</p>
+            <p className="strategy-lead">{strategy.leadIn}</p>
+          </Reveal>
           <div className="card-grid steps">
-            {strategy.steps.map((step) => (
-              <article key={step.title}>
+            {strategy.steps.map((step, index) => (
+              <Reveal as="article" key={step.title} delay={(index % 2) * 80}>
                 <h3>{step.title}</h3>
                 <p>{step.body}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="band band-muted" id="faq">
-        <div className="wrap narrow-faq">
-          <h2 className="section-title">Frequently Asked Questions</h2>
+      <section className="band" id="faq">
+        <div className="narrow-faq">
+          <Reveal>
+            <h2 className="section-title">Frequently Asked Questions</h2>
+          </Reveal>
           <FaqAccordion />
         </div>
       </section>
 
       <section className="closing">
-        <a className="button" href="#plan">
-          Get Your Free Marketing Plan
-        </a>
+        <Reveal>
+          <a className="button" href="#plan">
+            Get Your Free Marketing Plan
+          </a>
+        </Reveal>
       </section>
     </main>
   );
