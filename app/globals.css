@@ -278,8 +278,25 @@ p {
   background: var(--orange);
 }
 
+.band-navy .section-title {
+  color: var(--white);
+}
+
 .band-navy p {
   color: rgba(254, 254, 254, 0.84);
+}
+
+.band-navy p.strategy-lead {
+  color: var(--white);
+}
+
+.band-navy .card-grid p,
+.band-navy .proof-grid p {
+  color: var(--muted);
+}
+
+.band-navy :focus-visible {
+  outline-color: var(--orange);
 }
 
 .narrow {
@@ -536,6 +553,23 @@ p {
   text-align: center;
 }
 
+#faq .faq-list {
+  margin-top: 36px;
+  padding: 8px 32px;
+  background: #fefefe;
+  border-top: 0;
+  border-radius: 18px;
+}
+
+#faq .faq-item:last-child button,
+#faq .faq-item:last-child div {
+  border-bottom-color: transparent;
+}
+
+.band-navy .faq-item p {
+  color: var(--muted);
+}
+
 .faq-list {
   display: grid;
   margin-top: 12px;
@@ -606,6 +640,11 @@ p {
   padding: 120px 20px 140px;
   text-align: center;
   border-top: 1px solid var(--line);
+}
+
+.closing.band-navy .button {
+  background: var(--white);
+  color: var(--navy);
 }
 
 .faq-page {

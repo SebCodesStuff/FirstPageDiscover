@@ -87,7 +87,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band band-navy">
         <div className="wrap">
           <Reveal>
             <h2 className="section-title">Common Legal SEO Challenges</h2>
@@ -120,7 +120,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band band-navy">
         <div className="wrap">
           <Reveal>
             <h2 className="section-title">Past Success with Legal Firms</h2>
@@ -157,7 +157,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="band" id="faq">
+      <section className="band band-navy" id="faq">
         <div className="narrow-faq">
           <Reveal>
             <h2 className="section-title">Frequently Asked Questions</h2>
