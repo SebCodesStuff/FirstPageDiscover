@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import Image from "next/image";
+import logo from "../assets/firstpagediscover.png";
 
 const links = [
   { href: "/", label: "Home" },
   { href: "/frequently-asked-questions", label: "FAQ" },
 ];
-
-const logoSrc =
-  "https://firstpagelegal.com/wp-content/uploads/2026/02/cropped-logo-long-raw.jpg";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -22,7 +21,7 @@ export function SiteHeader() {
       <div className="header-inner">
         <div className="header-brand">
           <Link href="/" className="logo" onClick={() => setOpen(false)}>
-            <img src={logoSrc} alt="First Page Legal" width={216} height={70} />
+            <Image className="logo-image" src={logo} alt="First Page Legal" width={216} height={70} />
           </Link>
           <nav className={open ? "is-open" : undefined}>
             {links.map((link) => {
@@ -34,7 +33,7 @@ export function SiteHeader() {
                   aria-current={current ? "page" : undefined}
                   onClick={() => setOpen(false)}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
                 </Link>
               );
             })}

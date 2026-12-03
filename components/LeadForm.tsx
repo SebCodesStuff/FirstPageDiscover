@@ -3,17 +3,65 @@
 import { FormEvent, useState } from "react";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
+import deskmeetingSrc from "../assets/deskmeeting.jpg";
+
+const RECIPIENT = "stephen@firstpagelegal.com";
+const SUBJECT = "Lead Aquisition for First Page Discover";
 
 export function LeadForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    setError("");
+    setPending(true);
+
+    const data = new FormData(event.currentTarget);
+    const email = String(data.get("email") ?? "");
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: SUBJECT,
+          _template: "table",
+          _captcha: "false",
+          _replyto: email,
+          "First Name": String(data.get("firstName") ?? ""),
+          "Last Name": String(data.get("lastName") ?? ""),
+          "Work Email": email,
+          "Company Name": String(data.get("company") ?? ""),
+          "Monthly Ad Spend": String(data.get("adSpend") ?? ""),
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as {
+        success?: string | boolean;
+        message?: string;
+      } | null;
+      if (String(result?.success) !== "true") {
+        const needsActivation = /needs activation/i.test(result?.message ?? "");
+        throw new Error(
+          needsActivation
+            ? "Check Spam and All Mail at stephen@firstpagelegal.com for a message from FormSubmit, click Activate Form, then submit again."
+            : "We couldn’t send that. Please try again.",
+        );
+      }
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "We couldn’t send that. Please try again.");
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
-    <section className="band plan" id="plan">
+    <section className="band plan" id="plan" style={{ backgroundImage: `url(${deskmeetingSrc.src})` }}>
       <Reveal className="plan-card">
         <div className="plan-aside">
           <h2>Get Your Free Marketing Plan</h2>
@@ -54,7 +102,14 @@ export function LeadForm() {
                 Monthly Ad Spend (optional)
                 <input name="adSpend" type="text" />
               </label>
-              <button type="submit">Get Started</button>
+              {error ? (
+                <p className="plan-error" role="alert">
+                  {error}
+                </p>
+              ) : null}
+              <button type="submit" disabled={pending}>
+                {pending ? "Sending…" : "Get Started"}
+              </button>
             </form>
           )}
         </div>

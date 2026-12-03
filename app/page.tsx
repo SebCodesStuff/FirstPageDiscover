@@ -15,6 +15,8 @@ import {
   strategy,
   successes,
 } from "@/lib/content";
+import AnalyticsSrc from "../assets/analytics.jpg";
+import Image from "next/image";
 
 export default function HomePage() {
   return (
@@ -27,10 +29,9 @@ export default function HomePage() {
           </a>
         </div>
         <figure className="hero-figure hero-rise hero-rise-3">
-          <img src={hero.image} alt="" />
+          <Image src={AnalyticsSrc} alt="" />
         </figure>
       </section>
-
       <section className="band">
         <div className="wrap proof-grid">
           {proof.map((item, index) => (
@@ -45,7 +46,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="band statement">
+      <section className="band statement band-navy">
         <Reveal className="narrow center">
           <h2 className="display">{partner.title}</h2>
           <p>{partner.body}</p>
@@ -86,7 +87,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band band-navy">
         <div className="wrap">
           <Reveal>
             <h2 className="section-title">Common Legal SEO Challenges</h2>
@@ -119,7 +120,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band band-navy">
         <div className="wrap">
           <Reveal>
             <h2 className="section-title">Past Success with Legal Firms</h2>
@@ -156,7 +157,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="band" id="faq">
+      <section className="band band-navy" id="faq">
         <div className="narrow-faq">
           <Reveal>
             <h2 className="section-title">Frequently Asked Questions</h2>
