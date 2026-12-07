@@ -10,11 +10,13 @@ import {
   practices,
   practicesIntro,
   proof,
+  sectionTitles,
   services,
   servicesIntro,
+  site,
   strategy,
   successes,
-} from "@/lib/content";
+} from "@/lib/brand-content";
 
 export default function HomePage() {
   return (
@@ -67,7 +69,7 @@ export default function HomePage() {
       <section className="band">
         <div className="wrap">
           <Reveal>
-            <h2 className="section-title">Legal Practices We Serve</h2>
+            <h2 className="section-title">{sectionTitles.industries}</h2>
             <p className="section-intro">{practicesIntro}</p>
           </Reveal>
           <div className="card-grid">
@@ -84,7 +86,7 @@ export default function HomePage() {
       <section className="band band-navy">
         <div className="wrap">
           <Reveal>
-            <h2 className="section-title">Common Legal SEO Challenges</h2>
+            <h2 className="section-title">{sectionTitles.challenges}</h2>
           </Reveal>
           <div className="card-grid">
             {challenges.map((item, index) => (
@@ -100,7 +102,7 @@ export default function HomePage() {
       <section className="band">
         <div className="wrap">
           <Reveal>
-            <h2 className="section-title">Services We Provide</h2>
+            <h2 className="section-title">{sectionTitles.services}</h2>
             <p className="section-intro">{servicesIntro}</p>
           </Reveal>
           <div className="card-grid">
@@ -117,7 +119,7 @@ export default function HomePage() {
       <section className="band band-navy">
         <div className="wrap">
           <Reveal>
-            <h2 className="section-title">Past Success Stories</h2>
+            <h2 className="section-title">{sectionTitles.successes}</h2>
           </Reveal>
           <div className="card-grid">
             {successes.map((item, index) => (
@@ -154,7 +156,7 @@ export default function HomePage() {
       <section className="band band-navy" id="faq">
         <div className="narrow-faq">
           <Reveal>
-            <h2 className="section-title">Frequently Asked Questions</h2>
+            <h2 className="section-title">{sectionTitles.faq}</h2>
           </Reveal>
           <FaqAccordion />
         </div>
@@ -163,7 +165,7 @@ export default function HomePage() {
           <div className="closing-park" aria-hidden="true" />
         </div>
         <a className="button sticky-cta" href="#plan">
-          Get Your Free Marketing Plan
+          {site.cta}
         </a>
       </div>
       <div className="closing-after" aria-hidden="true" />

@@ -383,7 +383,7 @@ p {
   display: grid;
   grid-template-columns: minmax(240px, 0.8fr) 1.2fr;
   gap: 80px;
-  align-items: start;
+  align-items: center;
 }
 
 .split .section-title {
