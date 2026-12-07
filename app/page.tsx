@@ -15,22 +15,17 @@ import {
   strategy,
   successes,
 } from "@/lib/content";
-import AnalyticsSrc from "../assets/analytics.jpg";
-import Image from "next/image";
 
 export default function HomePage() {
   return (
     <main>
+      <div className="home-track">
+        <div className="home-track-content">
       <section className="hero">
         <div className="hero-inner">
           <h1 className="hero-rise">{hero.title}</h1>
-          <a className="button hero-rise hero-rise-2" href="#plan">
-            Get Your Free Marketing Plan
-          </a>
         </div>
-        <figure className="hero-figure hero-rise hero-rise-3">
-          <Image src={AnalyticsSrc} alt="" />
-        </figure>
+        <LeadForm />
       </section>
       <section className="band">
         <div className="wrap proof-grid">
@@ -62,13 +57,12 @@ export default function HomePage() {
             {apart.paragraphs.map((paragraph, index) => (
               <Reveal key={paragraph.slice(0, 32)} delay={index * 80}>
                 <p>{paragraph}</p>
+                {index < apart.paragraphs.length - 1 ? <br /> : null}
               </Reveal>
             ))}
           </div>
         </div>
       </section>
-
-      <LeadForm />
 
       <section className="band">
         <div className="wrap">
@@ -123,7 +117,7 @@ export default function HomePage() {
       <section className="band band-navy">
         <div className="wrap">
           <Reveal>
-            <h2 className="section-title">Past Success with Legal Firms</h2>
+            <h2 className="section-title">Past Success Stories</h2>
           </Reveal>
           <div className="card-grid">
             {successes.map((item, index) => (
@@ -166,13 +160,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="closing">
-        <Reveal>
-          <a className="button" href="#plan">
-            Get Your Free Marketing Plan
-          </a>
-        </Reveal>
-      </section>
+          <div className="closing-park" aria-hidden="true" />
+        </div>
+        <a className="button sticky-cta" href="#plan">
+          Get Your Free Marketing Plan
+        </a>
+      </div>
+      <div className="closing-after" aria-hidden="true" />
     </main>
   );
 }

@@ -2,7 +2,6 @@
 
 import { FormEvent, useState } from "react";
 import { Icon } from "./Icon";
-import { Reveal } from "./Reveal";
 import deskmeetingSrc from "../assets/deskmeeting.jpg";
 
 const RECIPIENT = "stephen@firstpagelegal.com";
@@ -61,8 +60,12 @@ export function LeadForm() {
   }
 
   return (
-    <section className="band plan" id="plan" style={{ backgroundImage: `url(${deskmeetingSrc.src})` }}>
-      <Reveal className="plan-card">
+    <div
+      className="hero-plan hero-rise hero-rise-3"
+      id="plan"
+      style={{ backgroundImage: `url(${deskmeetingSrc.src})` }}
+    >
+      <div className="plan-card">
         <div className="plan-aside">
           <h2>Get Your Free Marketing Plan</h2>
           <span className="plan-icon">
@@ -113,7 +116,7 @@ export function LeadForm() {
             </form>
           )}
         </div>
-      </Reveal>
-    </section>
+      </div>
+    </div>
   );
 }
