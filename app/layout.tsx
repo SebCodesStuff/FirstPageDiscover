@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { site } from "@/lib/brand-content";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "First Page Legal",
-    template: "%s – First Page Legal",
+    default: site.name,
+    template: `%s – ${site.name}`,
   },
-  description:
-    "Law firm SEO services built by people who have actually grown law firms. Full-site SEO, local search, content, and technical management.",
+  description: site.description,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

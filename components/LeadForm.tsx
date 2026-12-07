@@ -1,12 +1,9 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { leadForm, site } from "@/lib/brand-content";
 import { Icon } from "./Icon";
-import { Reveal } from "./Reveal";
 import deskmeetingSrc from "../assets/deskmeeting.jpg";
-
-const RECIPIENT = "stephen@firstpagelegal.com";
-const SUBJECT = "Lead Aquisition for First Page Discover";
 
 export function LeadForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -22,22 +19,24 @@ export function LeadForm() {
     const email = String(data.get("email") ?? "");
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT}`, {
+      const fields = Object.fromEntries(
+        leadForm.fields.map((field) => [
+          field.emailLabel,
+          field.name === "email" ? email : String(data.get(field.name) ?? ""),
+        ]),
+      );
+      const response = await fetch(`https://formsubmit.co/ajax/${leadForm.recipient}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          _subject: SUBJECT,
+          _subject: leadForm.subject,
           _template: "table",
           _captcha: "false",
           _replyto: email,
-          "First Name": String(data.get("firstName") ?? ""),
-          "Last Name": String(data.get("lastName") ?? ""),
-          "Work Email": email,
-          "Company Name": String(data.get("company") ?? ""),
-          "Monthly Ad Spend": String(data.get("adSpend") ?? ""),
+          ...fields,
         }),
       });
       const result = (await response.json().catch(() => null)) as {
@@ -46,25 +45,25 @@ export function LeadForm() {
       } | null;
       if (String(result?.success) !== "true") {
         const needsActivation = /needs activation/i.test(result?.message ?? "");
-        throw new Error(
-          needsActivation
-            ? "Check Spam and All Mail at stephen@firstpagelegal.com for a message from FormSubmit, click Activate Form, then submit again."
-            : "We couldn’t send that. Please try again.",
-        );
+        throw new Error(needsActivation ? leadForm.activationError : leadForm.error);
       }
       setSubmitted(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "We couldn’t send that. Please try again.");
+      setError(err instanceof Error ? err.message : leadForm.error);
     } finally {
       setPending(false);
     }
   }
 
   return (
-    <section className="band plan" id="plan" style={{ backgroundImage: `url(${deskmeetingSrc.src})` }}>
-      <Reveal className="plan-card">
+    <div
+      className="hero-plan hero-rise hero-rise-3"
+      id="plan"
+      style={{ backgroundImage: `url(${deskmeetingSrc.src})` }}
+    >
+      <div className="plan-card">
         <div className="plan-aside">
-          <h2>Get Your Free Marketing Plan</h2>
+          <h2>{site.cta}</h2>
           <span className="plan-icon">
             <Icon name="book" />
           </span>
@@ -72,48 +71,41 @@ export function LeadForm() {
         <div className="plan-form">
           {submitted ? (
             <p className="plan-thanks" role="status">
-              Thanks. We’ll review your firm and follow up about a marketing plan.
+              {leadForm.thanks}
             </p>
           ) : (
             <form onSubmit={onSubmit}>
-              <label>
-                <span>
-                  First Name <span className="req">*</span>
-                </span>
-                <input name="firstName" type="text" required autoComplete="given-name" />
-              </label>
-              <label>
-                <span>
-                  Last Name <span className="req">*</span>
-                </span>
-                <input name="lastName" type="text" required autoComplete="family-name" />
-              </label>
-              <label>
-                <span>
-                  Work Email <span className="req">*</span>
-                </span>
-                <input name="email" type="email" required autoComplete="email" />
-              </label>
-              <label>
-                Company Name
-                <input name="company" type="text" autoComplete="organization" />
-              </label>
-              <label>
-                Monthly Ad Spend (optional)
-                <input name="adSpend" type="text" />
-              </label>
+              {leadForm.fields.map((field) => (
+                <label key={field.name}>
+                  <span>
+                    {field.label}
+                    {field.required ? (
+                      <>
+                        {" "}
+                        <span className="req">{leadForm.requiredMark}</span>
+                      </>
+                    ) : null}
+                  </span>
+                  <input
+                    name={field.name}
+                    type={field.type}
+                    required={field.required}
+                    autoComplete={field.autoComplete || undefined}
+                  />
+                </label>
+              ))}
               {error ? (
                 <p className="plan-error" role="alert">
                   {error}
                 </p>
               ) : null}
               <button type="submit" disabled={pending}>
-                {pending ? "Sending…" : "Get Started"}
+                {pending ? leadForm.sending : leadForm.submit}
               </button>
             </form>
           )}
         </div>
-      </Reveal>
-    </section>
+      </div>
+    </div>
   );
 }
