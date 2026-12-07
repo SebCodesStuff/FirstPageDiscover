@@ -9,6 +9,7 @@
   --header: 64px;
   --gutter: 40px;
   --measure: 1180px;
+  --float-gap: 20px;
   color-scheme: light;
 }
 
@@ -19,6 +20,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header) + 16px);
+  scroll-padding-bottom: calc(46px + var(--float-gap) + 12px);
 }
 
 body {
@@ -235,27 +237,66 @@ p {
   line-height: 0.98;
 }
 
-.hero-figure {
-  width: min(var(--measure), calc(100% - var(--gutter) * 2));
-  margin: 72px auto 0;
+.hero-plan {
+  width: 100%;
+  margin: 72px 0 100px;
+  padding: 88px var(--gutter);
+  text-align: left;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% auto;
 }
 
-.hero-figure img {
-  width: 100%;
-  aspect-ratio: 16 / 8;
-  object-fit: cover;
+.hero-plan .plan-card {
+  width: min(960px, 100%);
+  margin: 0 auto;
   border-radius: 18px;
+}
+
+.home-track {
+  display: grid;
+}
+
+.home-track-content,
+.sticky-cta {
+  grid-area: 1 / 1;
+}
+
+.home-track-content {
+  min-width: 0;
+}
+
+.sticky-cta {
+  position: sticky;
+  bottom: var(--float-gap);
+  align-self: end;
+  justify-self: center;
+  z-index: 15;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  box-shadow:
+    0 0 0 4px var(--cream),
+    0 14px 32px rgba(24, 39, 72, 0.28);
+}
+
+.closing-park {
+  border-top: 1px solid var(--line);
+  padding-top: 120px;
+}
+
+.closing-park::after {
+  content: "";
+  display: block;
+  height: 46px;
+}
+
+.closing-after {
+  height: 140px;
 }
 
 .band {
   padding: 140px 0;
   border-top: 1px solid var(--line);
-}
-
-.plan {
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
 }
 
 .band-navy {
@@ -342,7 +383,7 @@ p {
   display: grid;
   grid-template-columns: minmax(240px, 0.8fr) 1.2fr;
   gap: 80px;
-  align-items: start;
+  align-items: center;
 }
 
 .split .section-title {
@@ -517,6 +558,7 @@ p {
   margin-top: 8px;
   padding: 0 22px;
   font-size: 15px;
+  scroll-margin-bottom: calc(46px + var(--float-gap) + 28px);
 }
 
 .plan-form button:disabled {
@@ -634,17 +676,6 @@ p {
 
 .faq-item p {
   margin: 0;
-}
-
-.closing {
-  padding: 120px 20px 140px;
-  text-align: center;
-  border-top: 1px solid var(--line);
-}
-
-.closing.band-navy .button {
-  background: var(--white);
-  color: var(--navy);
 }
 
 .faq-page {
@@ -822,13 +853,18 @@ p {
     padding-top: 72px;
   }
 
-  .hero-figure {
+  .hero-plan {
     margin-top: 40px;
+    padding: 36px var(--gutter);
   }
 
-  .hero-figure img {
-    aspect-ratio: 4 / 3;
+  .hero-plan .plan-card {
     border-radius: 12px;
+  }
+
+  .sticky-cta {
+    --float-gap: max(16px, env(safe-area-inset-bottom));
+    bottom: var(--float-gap);
   }
 
   .split,
@@ -870,3 +906,20 @@ p {
     align-items: flex-start;
   }
 }
+
+/* Below 1400px the width-based image is shorter than the hero, so the
+   photo stops short of the area above the form. Cover by height first. */
+@media (max-width: 1399px) {
+  .hero-plan {
+    background-size: cover;
+    background-position: center top;
+    padding-top: 88px;
+  }
+}
+
+/* @media (min-width: 768px) {
+  .site-header .nav-cta,
+  .site-header nav a.nav-cta-in-menu {
+    display: none;
+  }
+} */

@@ -51,6 +51,13 @@ export function Icon({ name }: { name: string }) {
           <path d="M14.5 6.5a3.5 3.5 0 0 0-4.8 4.6L4 16.8 7.2 20l5.7-5.7a3.5 3.5 0 0 0 4.6-4.8L15 12l-3-3 2.5-2.5z" />
         </svg>
       );
+    case "spark":
+      return (
+        <svg {...common}>
+          <path d="M12 3.5 13.1 8l4.4 1.1L13.1 10.2 12 14.7l-1.1-4.5L6.5 9.1 10.9 8 12 3.5z" />
+          <path d="M18 14.2 18.5 16l1.8.5-1.8.5L18 18.8l-.5-1.8-1.8-.5 1.8-.5.5-1.8z" />
+        </svg>
+      );
     case "book":
       return (
         <svg {...common}>

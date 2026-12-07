@@ -11,6 +11,7 @@ const layout = read("../app/layout.tsx");
 const page = read("../app/page.tsx");
 const header = read("../components/SiteHeader.tsx");
 const reveal = read("../components/Reveal.tsx");
+const content = read("../lib/content.ts");
 
 test("palette is off-white, navy, slate, and lime", () => {
   assert.match(css, /--paper:\s*#F5F7F4/i);
@@ -80,14 +81,25 @@ test("home keeps the same copy and drops the blue photo hero", () => {
     "strategy.steps",
     "FaqAccordion",
     "LeadForm",
-    "Get Your Free Marketing Plan",
-    "Legal Practices We Serve",
-    "Common Legal SEO Challenges",
-    "Services We Provide",
-    "Past Success with Legal Firms",
-    "Frequently Asked Questions",
+    "sectionTitles.industries",
+    "sectionTitles.challenges",
+    "sectionTitles.services",
+    "sectionTitles.successes",
+    "sectionTitles.faq",
+    "site.cta",
   ]) {
     assert.ok(page.includes(token), `missing ${token}`);
+  }
+
+  for (const token of [
+    "Get Your Free Marketing Plan",
+    "Industries We Serve",
+    "Common SEO Challenges",
+    "Services We Provide",
+    "Past Success Stories",
+    "Frequently Asked Questions",
+  ]) {
+    assert.ok(content.includes(token), `missing ${token} from content.ts`);
   }
 
   assert.match(page, /Reveal/);

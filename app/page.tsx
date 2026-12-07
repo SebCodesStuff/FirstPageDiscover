@@ -10,27 +10,24 @@ import {
   practices,
   practicesIntro,
   proof,
+  sectionTitles,
   services,
   servicesIntro,
+  site,
   strategy,
   successes,
-} from "@/lib/content";
-import AnalyticsSrc from "../assets/analytics.jpg";
-import Image from "next/image";
+} from "@/lib/brand-content";
 
 export default function HomePage() {
   return (
     <main>
+      <div className="home-track">
+        <div className="home-track-content">
       <section className="hero">
         <div className="hero-inner">
           <h1 className="hero-rise">{hero.title}</h1>
-          <a className="button hero-rise hero-rise-2" href="#plan">
-            Get Your Free Marketing Plan
-          </a>
         </div>
-        <figure className="hero-figure hero-rise hero-rise-3">
-          <Image src={AnalyticsSrc} alt="" />
-        </figure>
+        <LeadForm />
       </section>
       <section className="band">
         <div className="wrap proof-grid">
@@ -62,18 +59,17 @@ export default function HomePage() {
             {apart.paragraphs.map((paragraph, index) => (
               <Reveal key={paragraph.slice(0, 32)} delay={index * 80}>
                 <p>{paragraph}</p>
+                {index < apart.paragraphs.length - 1 ? <br /> : null}
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <LeadForm />
-
       <section className="band">
         <div className="wrap">
           <Reveal>
-            <h2 className="section-title">Legal Practices We Serve</h2>
+            <h2 className="section-title">{sectionTitles.industries}</h2>
             <p className="section-intro">{practicesIntro}</p>
           </Reveal>
           <div className="card-grid">
@@ -90,7 +86,7 @@ export default function HomePage() {
       <section className="band band-navy">
         <div className="wrap">
           <Reveal>
-            <h2 className="section-title">Common Legal SEO Challenges</h2>
+            <h2 className="section-title">{sectionTitles.challenges}</h2>
           </Reveal>
           <div className="card-grid">
             {challenges.map((item, index) => (
@@ -106,7 +102,7 @@ export default function HomePage() {
       <section className="band">
         <div className="wrap">
           <Reveal>
-            <h2 className="section-title">Services We Provide</h2>
+            <h2 className="section-title">{sectionTitles.services}</h2>
             <p className="section-intro">{servicesIntro}</p>
           </Reveal>
           <div className="card-grid">
@@ -123,7 +119,7 @@ export default function HomePage() {
       <section className="band band-navy">
         <div className="wrap">
           <Reveal>
-            <h2 className="section-title">Past Success with Legal Firms</h2>
+            <h2 className="section-title">{sectionTitles.successes}</h2>
           </Reveal>
           <div className="card-grid">
             {successes.map((item, index) => (
@@ -160,19 +156,19 @@ export default function HomePage() {
       <section className="band band-navy" id="faq">
         <div className="narrow-faq">
           <Reveal>
-            <h2 className="section-title">Frequently Asked Questions</h2>
+            <h2 className="section-title">{sectionTitles.faq}</h2>
           </Reveal>
           <FaqAccordion />
         </div>
       </section>
 
-      <section className="closing">
-        <Reveal>
-          <a className="button" href="#plan">
-            Get Your Free Marketing Plan
-          </a>
-        </Reveal>
-      </section>
+          <div className="closing-park" aria-hidden="true" />
+        </div>
+        <a className="button sticky-cta" href="#plan">
+          {site.cta}
+        </a>
+      </div>
+      <div className="closing-after" aria-hidden="true" />
     </main>
   );
 }
