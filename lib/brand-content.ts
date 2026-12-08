@@ -2,7 +2,7 @@ import * as discoverContent from "./content";
 import * as legalContent from "./content-legal";
 
 const brand = (process.env.BRAND ?? "").trim().toUpperCase();
-const useLegal = brand === "LEGAL";
+export const useLegal = brand === "LEGAL";
 
 if (brand !== "DISCOVER" && !useLegal) {
   throw new Error(`Set BRAND in .env to DISCOVER or legal. Received "${process.env.BRAND ?? ""}".`);

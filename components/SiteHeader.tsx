@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Image from "next/image";
 import logo from "../assets/firstpagediscover.png";
-import { site } from "@/lib/brand-content";
+import logoLegal from "../assets/logo-legal.png";
+import { site, useLegal } from "@/lib/brand-content";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -17,7 +18,13 @@ export function SiteHeader() {
       <div className="header-inner">
         <div className="header-brand">
           <Link href="/" className="logo" onClick={() => setOpen(false)}>
-            <Image className="logo-image" src={logo} alt={site.name} width={216} height={70} />
+            <Image
+              className="logo-image"
+              src={useLegal ? logoLegal : logo}
+              alt={site.name}
+              width={216}
+              height={70}
+            />
           </Link>
           <nav className={open ? "is-open" : undefined}>
             {site.nav.map((link) => {
