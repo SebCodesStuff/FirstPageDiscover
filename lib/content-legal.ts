@@ -16,7 +16,7 @@ export const hero = {
     },
     {
       title: "White-Glove Service",
-      body: "Every client gets a dedicated point of contact and a team that that treats your firm’s growth like our own business.",
+      body: "Every client gets a dedicated point of contact and a team that treats your firm’s growth like our own business.",
       icon: "hand",
     },
     {
