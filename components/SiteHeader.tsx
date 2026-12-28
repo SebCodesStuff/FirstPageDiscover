@@ -7,6 +7,7 @@ import Image from "next/image";
 import logo from "../assets/firstpagediscover.png";
 import logoLegal from "../assets/logo-legal.png";
 import { site, useLegal } from "@/lib/brand-content";
+import { Icon } from "./Icon";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -55,9 +56,7 @@ export function SiteHeader() {
           aria-label={open ? site.menuClose : site.menuOpen}
           onClick={() => setOpen((value) => !value)}
         >
-          <span />
-          <span />
-          <span />
+          <Icon name={open ? "close" : "menu"} />
         </button>
       </div>
     </header>
