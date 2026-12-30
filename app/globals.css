@@ -270,8 +270,6 @@ p {
   place-items: center;
   padding: 56px var(--gutter);
   background-color: var(--ink);
-  background-size: cover;
-  background-position: right center;
 }
 
 .plan-card {
@@ -480,7 +478,6 @@ p {
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-lg);
   background-color: var(--ink);
-  background-size: cover;
 }
 
 .visual .visual-mock {
@@ -671,7 +668,6 @@ p {
   inset: 0;
   z-index: -1;
   background-color: var(--ink);
-  background-size: cover;
 }
 
 .panel-shot {
@@ -735,7 +731,6 @@ p {
 
 .step-lead p {
   padding: 24px;
-  background-size: cover;
   color: var(--paper);
   font-family: var(--serif);
   font-size: 32px;

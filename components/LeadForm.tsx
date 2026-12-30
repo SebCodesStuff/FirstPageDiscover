@@ -55,7 +55,7 @@ export function LeadForm() {
   }
 
   return (
-    <div className="hero-plan" id="plan" style={textureStyle("ink")}>
+    <div className="hero-plan" id="plan" style={textureStyle("wool")}>
       <div className="plan-card hero-rise hero-rise-3">
         <div className="plan-form">
           {submitted ? (

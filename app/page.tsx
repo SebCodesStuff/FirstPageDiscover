@@ -169,7 +169,7 @@ export default function HomePage() {
               </Reveal>
               <div className="step-grid">
                 <Reveal className="step step-lead">
-                  <p style={textureStyle("teal")}>{strategy.leadIn}</p>
+                  <p style={textureStyle("walnut")}>{strategy.leadIn}</p>
                 </Reveal>
                 {strategy.steps.map((step, index) => (
                   <Reveal as="article" key={step.title} delay={((index + 1) % 4) * 60} className="step">
