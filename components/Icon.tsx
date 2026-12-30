@@ -66,6 +66,18 @@ export function Icon({ name }: { name: string }) {
           <path d="M9 8h5" />
         </svg>
       );
+    case "menu":
+      return (
+        <svg {...common}>
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      );
+    case "close":
+      return (
+        <svg {...common}>
+          <path d="M5 5l14 14M19 5L5 19" />
+        </svg>
+      );
     default:
       return (
         <svg {...common}>

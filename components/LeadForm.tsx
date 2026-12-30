@@ -1,9 +1,8 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { leadForm, site } from "@/lib/brand-content";
-import { Icon } from "./Icon";
-import deskmeetingSrc from "../assets/deskmeeting.jpg";
+import { leadForm } from "@/lib/brand-content";
+import { textureStyle } from "./PlaceholderVisual";
 
 export function LeadForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -56,18 +55,8 @@ export function LeadForm() {
   }
 
   return (
-    <div
-      className="hero-plan hero-rise hero-rise-3"
-      id="plan"
-      style={{ backgroundImage: `url(${deskmeetingSrc.src})` }}
-    >
-      <div className="plan-card">
-        <div className="plan-aside">
-          <h2>{site.cta}</h2>
-          <span className="plan-icon">
-            <Icon name="book" />
-          </span>
-        </div>
+    <div className="hero-plan" id="plan" style={textureStyle("wool")}>
+      <div className="plan-card hero-rise hero-rise-3">
         <div className="plan-form">
           {submitted ? (
             <p className="plan-thanks" role="status">

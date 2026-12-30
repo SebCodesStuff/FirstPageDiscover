@@ -12,30 +12,28 @@ const page = read("../app/page.tsx");
 const header = read("../components/SiteHeader.tsx");
 const reveal = read("../components/Reveal.tsx");
 const content = read("../lib/content.ts");
+const form = read("../components/LeadForm.tsx");
+const explorer = read("../components/PracticeExplorer.tsx");
 
-test("palette is off-white, navy, slate, and lime", () => {
-  assert.match(css, /--paper:\s*#F5F7F4/i);
-  assert.match(css, /--navy:\s*#101C2C/i);
-  assert.match(css, /--slate:\s*#526477/i);
-  assert.match(css, /--lime:\s*#B7F34A/i);
-  assert.match(css, /background:\s*var\(--paper\)/);
-  assert.match(css, /background:\s*var\(--navy\)/);
-  assert.match(css, /background:\s*var\(--slate\)/);
-  assert.match(css, /var\(--lime\)/);
-  assert.doesNotMatch(css, /#03a9f4|#348dd1|#45a8d6|#182748|#d6874c|#141414/i);
+test("palette is warm paper, stone, and near-black ink", () => {
+  assert.match(css, /--paper:\s*#fafaf9/i);
+  assert.match(css, /--stone:\s*#f2f1f0/i);
+  assert.match(css, /--ink:\s*#0f0e0d/i);
+  assert.match(css, /--charcoal:\s*#1a1917/i);
+  assert.doesNotMatch(css, /#182748|#d6874c|#B7F34A/i);
 });
 
-test("type follows a tight grotesque like the reference nav", () => {
-  assert.match(layout, /general-sans/i);
-  assert.doesNotMatch(layout, /Open\+Sans/);
-  assert.match(css, /General Sans/);
-  assert.match(css, /letter-spacing:\s*-0\.03em/);
+test("type pairs a display serif with a grotesque sans", () => {
+  assert.match(layout, /Newsreader/);
+  assert.match(layout, /Instrument_Sans/);
+  assert.match(css, /font-family:\s*var\(--serif\)/);
+  assert.match(css, /font-family:\s*var\(--sans\)/);
 });
 
 test("sections use open space and a compact nav", () => {
-  assert.match(css, /--header:\s*64px/);
+  assert.match(css, /--header:\s*72px/);
   assert.match(header, /header-brand/);
-  assert.match(css, /padding:\s*140px 0/);
+  assert.match(css, /padding:\s*128px 0/);
 });
 
 test("scroll reveals rise in like the reference motion", () => {
@@ -52,28 +50,38 @@ test("faq block is centered", () => {
   const column = css.match(/\.narrow-faq\s*\{[^}]+\}/)?.[0] ?? "";
   assert.match(column, /margin:\s*0 auto/);
   assert.match(css, /\.faq-page h1\s*\{[^}]*text-align:\s*center/);
-  assert.match(css, /#faq \.section-title\s*\{[^}]*text-align:\s*center/);
+  assert.match(css, /#faq \.display\s*\{[^}]*text-align:\s*center/);
 });
 
-test("home uses slate contrast bands and a navy highlight band", () => {
-  assert.match(page, /band-slate/);
-  assert.match(page, /band-navy/);
+test("home alternates light and dark bands", () => {
+  for (const band of ["band-ink", "band-charcoal", "band-stone"]) {
+    assert.ok(page.includes(band), `missing ${band}`);
+  }
 });
 
-test("home keeps the same copy and drops the blue photo hero", () => {
+test("hero puts copy on the left and the form on the right", () => {
+  assert.match(css, /\.hero\s*\{[^}]*grid-template-columns:\s*1fr 1fr/);
+  assert.ok(page.indexOf("hero.title") < page.indexOf("<LeadForm"));
+  assert.match(form, /id="plan"/);
+});
+
+test("success figures are derived from the content titles", () => {
+  assert.match(page, /headlineFigure\(item\.title\)/);
+});
+
+test("home keeps the same copy", () => {
   for (const token of [
     "hero.title",
-    "hero.image",
     "proof.map",
     "partner.title",
     "partner.body",
     "apart.title",
     "apart.paragraphs",
     "practicesIntro",
-    "practices.map",
+    "PracticeExplorer",
     "challenges.map",
     "servicesIntro",
-    "services.map",
+    "services.slice",
     "successes.map",
     "strategy.title",
     "strategy.intro",
@@ -102,6 +110,6 @@ test("home keeps the same copy and drops the blue photo hero", () => {
     assert.ok(content.includes(token), `missing ${token} from content.ts`);
   }
 
+  assert.match(explorer, /practices\.map/);
   assert.match(page, /Reveal/);
-  assert.doesNotMatch(page, /backgroundImage/);
 });
